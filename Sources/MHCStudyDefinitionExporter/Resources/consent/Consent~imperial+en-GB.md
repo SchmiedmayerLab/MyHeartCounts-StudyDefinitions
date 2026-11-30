@@ -1,6 +1,6 @@
 ---
 title: My Heart Counts Informed eConsent Form
-version: 1.2.0
+version: 1.0.0
 ---
 
 # My Heart Counts
@@ -75,3 +75,5 @@ I consent to take part in the My Heart Counts Study.
 </>
 
 <signature id=sig />
+
+*My Heart Counts UK eConsent Form, Version 1.0 dated 23OCT2026*
