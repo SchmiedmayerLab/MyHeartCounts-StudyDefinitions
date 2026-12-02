@@ -206,3 +206,5 @@ This study has been scientifically reviewed by the British Heart Foundation, was
 ### Contact for Further Information
 
 My Heart Counts Study Team: <myheartcountsuk@imperial.ac.uk>
+
+*My Heart Counts UK Participant Information Sheet, Version 1.0 dated 23OCT2026*
