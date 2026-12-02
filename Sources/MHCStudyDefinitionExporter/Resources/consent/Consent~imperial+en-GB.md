@@ -1,6 +1,6 @@
 ---
 title: My Heart Counts Informed eConsent Form
-version: 1.0.0
+version: 1.2.0
 ---
 
 # My Heart Counts
