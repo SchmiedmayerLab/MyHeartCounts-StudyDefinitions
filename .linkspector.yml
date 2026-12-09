@@ -17,6 +17,8 @@ ignorePatterns:
   # Cloudflare's bot protection: automated clients, this link checker included, get a "Performing security
   # verification" page with HTTP 403 instead of the page itself, whether or not the link is valid.
   - pattern: '^https?://(www\.)?ico\.org\.uk(/.*)?$'
+  # Phone numbers (e.g. the UK urgent mental health helplines in the Imperial explainer) open the dialer; there is nothing to check.
+  - pattern: '^tel:.*$'
 replacementPatterns:
   - pattern: '(.*)#gh-dark-mode-only'
     replacement: '$1'

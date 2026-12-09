@@ -3,7 +3,7 @@
   "language": "es-US",
   "title": "Calidad de vida en enfermedades",
   "status": "active",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "extension": [
     {
       "url": "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm",
@@ -790,6 +790,7 @@
     {
       "linkId": "382e3b1f-22fd-4f0a-90fe-97665764b181",
       "type": "choice",
+      "repeats": true,
       "answerOption": [
         {
           "valueCoding": {
@@ -887,6 +888,7 @@
     {
       "linkId": "528ee6ba-67e1-48c0-8f13-a66578b24a68",
       "type": "choice",
+      "repeats": true,
       "answerOption": [
         {
           "valueCoding": {
