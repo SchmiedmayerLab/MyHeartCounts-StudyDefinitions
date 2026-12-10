@@ -14,7 +14,7 @@ on:
 
 jobs:
   deployment:
-    name: Build and Deploy to Production
+    name: Build and Deploy
     uses: ./.github/workflows/publish-study-definition.yml
     permissions:
       contents: read
@@ -23,4 +23,7 @@ jobs:
       security-events: write
     secrets: inherit
     with:
-      environment: production
+      # Prereleases go to staging only. A release counts as a prerelease when it is marked
+      # as one on GitHub, or when its tag has a SemVer prerelease suffix (e.g. `0.4.0-beta.1`),
+      # so a beta tag never reaches production even if the prerelease box was left unticked.
+      environment: ${{ (github.event.release.prerelease || contains(github.event.release.tag_name, '-')) && 'staging' || 'production' }}
