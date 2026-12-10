@@ -65,7 +65,7 @@ swift run MHCStudyDefinitionExporterCLI validate
 
 Stanford exports use the `mhcStudyBundle` filename; Imperial exports use `mhcStudyBundle-imperial`. The `validate` command checks both variants.
 
-CI exports both variants and uploads them to the selected development/staging bucket, or to the US bucket for production. UK production publishing remains disabled.
+CI exports both variants and uploads them to the selected development/staging bucket, or to the US bucket for production. Publishing a GitHub release publishes to production. Prereleases (marked as one on GitHub, or tagged with a suffix such as `0.4.0-beta.1`) publish nothing, since every push to `main` already publishes to staging. UK production publishing remains disabled.
 
 Both variants share components and schedules. Their definitions require participants to be at least 18 and from the US (Stanford) or UK (Imperial).
 
