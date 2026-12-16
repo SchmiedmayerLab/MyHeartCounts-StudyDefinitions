@@ -26,6 +26,7 @@ jobs:
       checks: write
       actions: read
       security-events: write
+      id-token: write
     secrets: inherit
     with:
       environment: production

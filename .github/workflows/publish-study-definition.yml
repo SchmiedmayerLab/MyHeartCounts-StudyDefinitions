@@ -65,6 +65,8 @@ jobs:
       FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
       FIREBASE_PROJECT_ID_PRODUCTION_US: ${{ vars.FIREBASE_PROJECT_ID_PRODUCTION_US }}
       FIREBASE_PROJECT_ID_PRODUCTION_UK: ${{ vars.FIREBASE_PROJECT_ID_PRODUCTION_UK }}
+      GCP_WORKLOAD_IDENTITY_PROVIDER_PRODUCTION_UK: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER_PRODUCTION_UK }}
+      GCP_SERVICE_ACCOUNT_PRODUCTION_UK: ${{ vars.GCP_SERVICE_ACCOUNT_PRODUCTION_UK }}
     steps:
       - run: |
           echo "Injecting Environment Variables In Deployment Workflow: ${{ vars.FIREBASE_PROJECT_ID }} for staging/development, ${{ vars.FIREBASE_PROJECT_ID_PRODUCTION_US }} for production US, ${{ vars.FIREBASE_PROJECT_ID_PRODUCTION_UK }} for production UK"
@@ -154,6 +156,9 @@ jobs:
     needs: [build, determineenvironment, vars]
     runs-on: ubuntu-latest
     environment: ${{ needs.determineenvironment.outputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Setup Google Cloud SDK for Production
         uses: google-github-actions/setup-gcloud@v3
@@ -207,36 +212,22 @@ jobs:
             gsutil ls "gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_US }}.firebasestorage.app/public/$bundle"
           done
 
-      - name: (UK production) Decode and authenticate to Google Cloud
+      - name: (UK production) Authenticate to Google Cloud
         if: ${{ false }}
-        run: |
-          if [ -z "${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_BASE64_PRODUCTION_UK }}" ]; then
-            echo "ERROR: GOOGLE_APPLICATION_CREDENTIALS_BASE64_PRODUCTION_UK secret is not set"
-            exit 1
-          fi
-          if [ -z "${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}" ]; then
-            echo "ERROR: FIREBASE_PROJECT_ID_PRODUCTION_UK variable is not set"
-            exit 1
-          fi
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ needs.vars.outputs.GCP_WORKLOAD_IDENTITY_PROVIDER_PRODUCTION_UK }}
+          service_account: ${{ needs.vars.outputs.GCP_SERVICE_ACCOUNT_PRODUCTION_UK }}
 
-          echo "${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_BASE64_PRODUCTION_UK }}" | base64 -d > /tmp/gcp-key.json
-
-          if [ ! -s /tmp/gcp-key.json ]; then
-            echo "ERROR: Failed to decode credentials or file is empty"
-            exit 1
-          fi
-
-          gcloud auth activate-service-account --key-file=/tmp/gcp-key.json
-          gcloud config set project ${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}
-
+      # gsutil ignores the credentials from the auth action, so the UK steps use gcloud storage.
       - name: (UK production) Upload study bundle to Firebase Storage
         if: ${{ false }}
         run: |
-          gsutil cp mhcStudyBundle-imperial.studybundle.tar.zst gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}.firebasestorage.app/public/
+          gcloud storage cp mhcStudyBundle-imperial.studybundle.tar.zst gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}.firebasestorage.app/public/
 
-          gsutil acl ch -u AllUsers:R gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}.firebasestorage.app/public/mhcStudyBundle-imperial.studybundle.tar.zst
+          gcloud storage objects update gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}.firebasestorage.app/public/mhcStudyBundle-imperial.studybundle.tar.zst --add-acl-grant=entity=allUsers,role=READER
 
       - name: (UK production) Verify upload
         if: ${{ false }}
         run: |
-          gsutil ls gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}.firebasestorage.app/public/mhcStudyBundle-imperial.studybundle.tar.zst
+          gcloud storage ls gs://${{ needs.vars.outputs.FIREBASE_PROJECT_ID_PRODUCTION_UK }}.firebasestorage.app/public/mhcStudyBundle-imperial.studybundle.tar.zst
