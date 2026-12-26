@@ -4,7 +4,7 @@
   "id": "09BE8C43-4501-4861-B6C9-A15F94BE6E14",
   "title": "Heart Risk",
   "status": "active",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "extension": [
     {
       "url": "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm",
@@ -148,8 +148,14 @@
                 "system": "urn:uuid:3691bc56-d6bc-4955-881c-a38bf72c6d27",
                 "code": "no"
               }
+            },
+            {
+              "question": "c304d2ba-1520-4758-94e6-02cc38e71b3e",
+              "operator": "exists",
+              "answerBoolean": true
             }
-          ]
+          ],
+          "enableBehavior": "all"
         },
         {
           "linkId": "15357960-92fb-4bf8-9a3e-4a6251377c8a",
@@ -392,8 +398,14 @@
                 "system": "urn:uuid:a50507d6-752d-4fb3-8fc5-230cd1825d62",
                 "code": "none-of-the-above"
               }
+            },
+            {
+              "question": "6adb64f0-e7bb-4709-fd86-83e54f7e8e40",
+              "operator": "exists",
+              "answerBoolean": true
             }
-          ]
+          ],
+          "enableBehavior": "all"
         },
         {
           "linkId": "46b0db46-b4a7-4d2f-97af-32e2230ec9f7",
@@ -490,8 +502,14 @@
                 "system": "urn:uuid:d89c2847-960b-43df-86fe-42c094c8d271",
                 "code": "none-of-the-above"
               }
+            },
+            {
+              "question": "46b0db46-b4a7-4d2f-97af-32e2230ec9f7",
+              "operator": "exists",
+              "answerBoolean": true
             }
-          ]
+          ],
+          "enableBehavior": "all"
         },
         {
           "linkId": "blood-pressure-panel",

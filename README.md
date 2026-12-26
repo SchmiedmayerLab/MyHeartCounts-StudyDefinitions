@@ -42,6 +42,9 @@ Submitted `QuestionnaireResponse`s reference them, so a `linkId` is renamed only
 Question items use UUIDs; structural anchors that other layers reason about — the HeartRisk wrapper group and its blood-pressure panel — use readable kebab-case names instead.
 HeartRisk keeps exactly one top-level group because Grove renders every top-level group as its own section, so flattening the wrapper would split the instrument across three pages.
 
+An `enableWhen` condition with the operator `!=` also holds while its question is unanswered.
+To keep an item hidden until then, pair the condition with `"operator": "exists", "answerBoolean": true` for the same question and set `"enableBehavior": "all"`; the tests enforce this.
+
 ### Marking Measurements for Extraction
 
 A marked item is extracted into a profiled Observation, following [Grove's measurement extraction guide](https://schmiedmayerlab.github.io/grove-fhir/questionnaire/ci-build/measurements.html).

@@ -4,7 +4,7 @@
   "id": "343982A4-907C-4E59-8E8F-9C379F9579DA",
   "title": "Disease QOL",
   "status": "active",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "extension": [
     {
       "url": "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm",
@@ -2106,8 +2106,14 @@
             "system": "urn:uuid:f8a8b574-33ad-4646-88e5-5f97a749e60e",
             "code": "none-of-the-above-"
           }
+        },
+        {
+          "question": "6fd91d7e-b32e-422f-8873-855bf67b7eef",
+          "operator": "exists",
+          "answerBoolean": true
         }
-      ]
+      ],
+      "enableBehavior": "all"
     },
     {
       "linkId": "95a0c057-5677-46fc-8057-2f6743b31d97",
